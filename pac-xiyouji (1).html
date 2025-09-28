@@ -1,0 +1,1262 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAC心理测试 - 西游记人物版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#9333ea', // 紫色系 - 代表神秘与智慧
+                        secondary: '#dc2626', // 红色系 - 代表活力与勇气
+                        accent: '#ca8a04', // 金色系 - 代表尊贵与慈悲
+                        neutral: '#f5f5f4',
+                        dark: '#1c1917'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+            .character-card {
+                transition: all 0.3s ease;
+            }
+            .character-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+        }
+    </style>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .scale-in {
+            animation: scaleIn 0.4s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .character-img-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .character-img-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.7));
+        }
+    </style>
+</head>
+<body class="bg-neutral text-dark">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-book text-primary text-2xl"></i>
+                <span class="font-bold text-xl text-primary">PAC西游测试</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#intro" class="font-medium hover:text-primary transition-colors">测试介绍</a>
+                <a href="#characters" class="font-medium hover:text-primary transition-colors">西游人物</a>
+                <a href="#test" class="font-medium hover:text-primary transition-colors">开始测试</a>
+                <a href="#results" class="font-medium hover:text-primary transition-colors">结果解析</a>
+            </div>
+            <button class="md:hidden text-gray-700" id="menu-toggle">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#intro" class="py-2 hover:text-primary transition-colors">测试介绍</a>
+                <a href="#characters" class="py-2 hover:text-primary transition-colors">西游人物</a>
+                <a href="#test" class="py-2 hover:text-primary transition-colors">开始测试</a>
+                <a href="#results" class="py-2 hover:text-primary transition-colors">结果解析</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-purple-50 to-red-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-dark mb-6">
+                        你的内心住着<br><span class="text-primary">哪位西游人物？</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-lg">通过PAC心理测试，探索你的父母、成人与儿童自我状态，发现你与《西游记》中哪位经典角色最相似。</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#test" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition-all text-center">
+                            开始测试 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#intro" class="bg-white hover:bg-gray-50 text-primary border border-primary font-medium py-3 px-8 rounded-lg transition-all text-center">
+                            了解更多
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 scale-in">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/eab3d534a9794b26a43ddc7ab1eb751e~tplv-a9rns2rl98-image.image?rcl=20250928103212C74D680C12AC398FBA68&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1759631533&amp;x-signature=esTKOmIn3IBdbi99GsdeyTwJLis%3D" alt="西游记人物群像" class="rounded-xl shadow-xl w-full object-cover h-[300px] md:h-[400px]">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 测试介绍 -->
+    <section id="intro" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">PAC与西游记的奇妙结合</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    PAC模型描述了人类心理的三种基本状态，而《西游记》中的经典角色恰好体现了这些不同的心理特质。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-neutral rounded-xl p-6 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-user-circle text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">父母状态 (P)</h3>
+                    <p class="text-gray-600">表现为指导、保护、批评或照顾他人，如同唐僧般坚持原则、指引方向，或如观音般慈悲关怀。</p>
+                </div>
+
+                <div class="bg-neutral rounded-xl p-6 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-14 h-14 bg-secondary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-balance-scale text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">成人状态 (A)</h3>
+                    <p class="text-gray-600">
+                        基于理性思考和客观分析，如同孙悟空般机智果断、解决问题，总能在困境中找到出路。
+                    </p>
+                </div>
+
+                <div class="bg-neutral rounded-xl p-6 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-smile-o text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">儿童状态 (C)</h3>
+                    <p class="text-gray-600">
+                        表现为情感、冲动和直觉反应，如同猪八戒般率真直接、追求享乐，或如沙僧般忠诚顺从。
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="#test" class="inline-flex items-center text-primary font-medium hover:underline">
+                    找出你对应的西游人物 <i class="fa fa-long-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 西游人物介绍 -->
+    <section id="characters" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">西游记人物与PAC特质</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    每个经典角色都展现了独特的心理特质组合，看看你最可能与谁相似？
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 唐僧 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md character-card">
+                    <div class="h-48 character-img-container">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/101794562ba24903900a7dff8b43a3e7~tplv-a9rns2rl98-image.image?rcl=202509281031144DE1B1733F533921122D&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1759631474&amp;x-signature=%2FMgMlS91%2Fg73AjuuXKvfWMtbFVg%3D" alt="唐僧形象，手持念珠，神情庄重" class="w-full h-full object-cover">
+                        <div class="character-img-overlay"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 z-10">
+                            <h3 class="text-xl font-bold text-white text-shadow">唐僧</h3>
+                            <p class="text-white/90 text-sm">父母状态主导</p>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between mb-3">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-accent mr-1"></span>
+                                <span class="text-sm text-gray-600">父母</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-accent h-1.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mb-3">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-primary mr-1"></span>
+                                <span class="text-sm text-gray-600">成人</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-secondary mr-1"></span>
+                                <span class="text-sm text-gray-600">儿童</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-secondary h-1.5 rounded-full" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-600 text-sm">坚持原则，富有同情心，使命感强，有时固执己见，代表典型的父母状态。</p>
+                    </div>
+                </div>
+
+                <!-- 孙悟空 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md character-card">
+                    <div class="h-48 character-img-container">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/0fb53c5257174904a6e945765c1d7c26~tplv-a9rns2rl98-image.image?rcl=202509281031243FDF69AC3B50D62B8347&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1759631484&amp;x-signature=XbPDeR9vkfmRRy9iz7VD8UAvu%2F4%3D" alt="孙悟空形象，手持金箍棒，眼神锐利" class="w-full h-full object-cover">
+                        <div class="character-img-overlay"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 z-10">
+                            <h3 class="text-xl font-bold text-white text-shadow">孙悟空</h3>
+                            <p class="text-white/90 text-sm">成人状态主导</p>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between mb-3">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-accent mr-1"></span>
+                                <span class="text-sm text-gray-600">父母</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-accent h-1.5 rounded-full" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mb-3">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-primary mr-1"></span>
+                                <span class="text-sm text-gray-600">成人</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-secondary mr-1"></span>
+                                <span class="text-sm text-gray-600">儿童</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-secondary h-1.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-600 text-sm">
+                            聪明机智，解决问题能力强，理性分析，同时也有顽皮叛逆的一面，成人状态最为突出。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 猪八戒 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md character-card">
+                    <div class="h-48 character-img-container">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/d4e6f70fc93b4cefb201c7a66e11788a~tplv-a9rns2rl98-image.image?rcl=202509281031344DE1B1733F5339211BEC&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1759631494&amp;x-signature=cOhEMdfbvmbJYMSimOEYt4x3kUs%3D" alt="猪八戒形象，大耳朵长鼻子，笑容憨厚" class="w-full h-full object-cover">
+                        <div class="character-img-overlay"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 z-10">
+                            <h3 class="text-xl font-bold text-white text-shadow">猪八戒</h3>
+                            <p class="text-white/90 text-sm">儿童状态主导</p>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between mb-3">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-accent mr-1"></span>
+                                <span class="text-sm text-gray-600">父母</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-accent h-1.5 rounded-full" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mb-3">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-primary mr-1"></span>
+                                <span class="text-sm text-gray-600">成人</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-secondary mr-1"></span>
+                                <span class="text-sm text-gray-600">儿童</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-secondary h-1.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-600 text-sm">
+                            情感丰富，追求享乐，率真直接，有时懒惰逃避，典型的儿童状态主导。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 沙和尚 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md character-card">
+                    <div class="h-48 character-img-container">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/f633623e7b9f4c14b40943c05e4daf61~tplv-a9rns2rl98-image.image?rcl=20250928103148C74D680C12AC398FAA0D&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1759631508&amp;x-signature=nN%2F8YqDpLQ7XRIOa%2F4Xz23fk9bI%3D" alt="沙和尚形象，手持宝杖，表情沉稳" class="w-full h-full object-cover">
+                        <div class="character-img-overlay"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 z-10">
+                            <h3 class="text-xl font-bold text-white text-shadow">沙和尚</h3>
+                            <p class="text-white/90 text-sm">平衡型特质</p>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between mb-3">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-accent mr-1"></span>
+                                <span class="text-sm text-gray-600">父母</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-accent h-1.5 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mb-3">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-primary mr-1"></span>
+                                <span class="text-sm text-gray-600">成人</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between">
+                            <div class="flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-secondary mr-1"></span>
+                                <span class="text-sm text-gray-600">儿童</span>
+                            </div>
+                            <div class="w-2/3 bg-gray-200 rounded-full h-1.5">
+                                <div class="bg-secondary h-1.5 rounded-full" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-600 text-sm">
+                            稳重可靠，忠诚顺从，务实肯干，PAC三种状态较为平衡，是团队中的稳定器。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 测试部分 -->
+    <section id="test" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">PAC西游心理测试</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    请阅读以下情境描述，选择最符合你真实反应的选项。请根据直觉回答，无需过度思考。
+                </p>
+            </div>
+
+            <!-- 测试进度 -->
+            <div class="max-w-3xl mx-auto mb-10">
+                <div class="flex justify-between text-sm text-gray-500 mb-2">
+                    <span>测试进度</span>
+                    <span id="progress-text">0/20</span>
+                </div>
+                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="progress-bar h-full bg-primary rounded-full w-0"></div>
+                </div>
+            </div>
+
+            <!-- 测试容器 -->
+            <div class="max-w-3xl mx-auto">
+                <!-- 测试开始界面 -->
+                <div id="test-start" class="bg-neutral rounded-xl p-8 text-center">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-play text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">准备开始测试</h3>
+                    <p class="text-gray-600 mb-8">
+                        测试将包含20个问题，每个问题描述一个生活情境，请选择最符合你真实反应的选项。
+                        完成后，你将发现自己最像《西游记》中的哪个角色。
+                    </p>
+                    <button id="start-test-btn" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition-all">
+                        开始测试
+                    </button>
+                </div>
+
+                <!-- 问题容器 -->
+                <div id="question-container" class="hidden">
+                    <div class="bg-neutral rounded-xl p-8 shadow-sm">
+                        <div class="mb-6">
+                            <span id="question-number" class="text-sm font-medium text-primary bg-primary/10 py-1 px-3 rounded-full">问题 1/20</span>
+                            <h3 id="question-text" class="text-xl font-semibold mt-4 mb-6">问题将在这里显示</h3>
+                        </div>
+                        
+                        <div id="options-container" class="space-y-3">
+                            <!-- 选项将通过JS动态生成 -->
+                        </div>
+                        
+                        <div class="mt-8 flex justify-between">
+                            <button id="prev-btn" class="hidden bg-white border border-gray-300 text-gray-700 font-medium py-2 px-6 rounded-lg hover:bg-gray-50 transition-all">
+                                <i class="fa fa-arrow-left mr-2"></i> 上一题
+                            </button>
+                            <div class="ml-auto">
+                                <button id="next-btn" class="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-6 rounded-lg shadow-sm hover:shadow transition-all">
+                                    下一题 <i class="fa fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 测试完成界面 -->
+                <div id="test-complete" class="hidden bg-neutral rounded-xl p-8 text-center">
+                    <div class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-check text-accent text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">测试完成！</h3>
+                    <p class="text-gray-600 mb-8">
+                        恭喜你完成了测试！点击下方按钮，揭晓你最像《西游记》中的哪个角色。
+                    </p>
+                    <button id="show-results-btn" class="bg-accent hover:bg-accent/90 text-white font-medium py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition-all">
+                        查看结果
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 结果部分 -->
+    <section id="results" class="py-16 bg-gray-50 hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">你的西游人物匹配结果</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    基于你的测试结果，看看你最像《西游记》中的哪个角色，以及背后的心理特质分析。
+                </p>
+            </div>
+
+            <div class="max-w-5xl mx-auto">
+                <!-- 主要角色匹配 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md mb-12" id="main-character">
+                    <div class="md:flex">
+                        <div class="md:w-2/5 h-64 md:h-auto relative">
+                            <img src="https://picsum.photos/id/1074/600/800" alt="匹配的西游人物形象" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/70"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                                <h3 class="text-3xl font-bold text-white text-shadow" id="character-name">唐僧</h3>
+                                <p class="text-white/90" id="character-title">父母状态主导型</p>
+                            </div>
+                        </div>
+                        <div class="md:w-3/5 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="text-5xl text-primary mr-4">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-semibold">你与该角色的匹配度</h4>
+                                    <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                        <div id="match-percentage" class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                    <p class="text-sm text-gray-500 mt-1" id="match-text">85% 匹配</p>
+                                </div>
+                            </div>
+                            
+                            <h4 class="text-lg font-semibold mb-3">角色特质分析</h4>
+                            <p class="text-gray-600 mb-6" id="character-analysis">
+                                你如同唐僧一样，具有强烈的使命感和原则性，总是坚持自己的信念。你关心他人，有强烈的责任感，常常扮演指导者和保护者的角色。虽然有时会显得固执，但你的善良和坚持赢得了他人的尊重。
+                            </p>
+                            
+                            <h4 class="text-lg font-semibold mb-3">PAC状态分布</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">父母状态</span>
+                                        <span class="text-sm font-medium text-accent" id="parent-percent">85%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-accent h-2 rounded-full" id="parent-bar" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">成人状态</span>
+                                        <span class="text-sm font-medium text-primary" id="adult-percent">60%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full" id="adult-bar" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">儿童状态</span>
+                                        <span class="text-sm font-medium text-secondary" id="child-percent">30%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-secondary h-2 rounded-full" id="child-bar" style="width: 30%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 特质解析 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white rounded-xl p-6 shadow-md">
+                        <h3 class="text-xl font-semibold mb-4 flex items-center">
+                            <i class="fa fa-lightbulb-o text-primary mr-2"></i> 你的优势特质
+                        </h3>
+                        <ul class="space-y-3" id="strengths-list">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                                <span>强烈的责任感和使命感，总能坚持完成目标</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                                <span>关心他人福祉，愿意为团队付出</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                                <span>坚守原则和价值观，有明确的道德准则</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                                <span>善于引导和激励他人，成为团队的精神支柱</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 shadow-md">
+                        <h3 class="text-xl font-semibold mb-4 flex items-center">
+                            <i class="fa fa-refresh text-secondary mr-2"></i> 成长与发展方向
+                        </h3>
+                        <ul class="space-y-3" id="growth-list">
+                            <li class="flex items-start">
+                                <i class="fa fa-arrow-circle-right text-primary mt-1 mr-3"></i>
+                                <span>学会灵活变通，在坚持原则的同时也能适应变化</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-arrow-circle-right text-primary mt-1 mr-3"></i>
+                                <span>倾听他人意见，不要过于固执己见</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-arrow-circle-right text-primary mt-1 mr-3"></i>
+                                <span>适当放松要求，给自己和他人更多空间</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-arrow-circle-right text-primary mt-1 mr-3"></i>
+                                <span>接纳自己的脆弱面，不必总是扮演坚强的领导者</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 其他角色匹配度 -->
+                <div class="bg-white rounded-xl p-8 shadow-md">
+                    <h3 class="text-xl font-semibold mb-6">与其他西游人物的匹配度</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary transition-colors">
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="font-medium">孙悟空</h4>
+                                <span class="text-sm text-gray-500" id="sun-wukong-match">65%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" id="sun-wukong-bar" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary transition-colors">
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="font-medium">猪八戒</h4>
+                                <span class="text-sm text-gray-500" id="zhu-bajie-match">40%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" id="zhu-bajie-bar" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary transition-colors">
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="font-medium">沙和尚</h4>
+                                <span class="text-sm text-gray-500" id="sha-wujing-match">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" id="sha-wujing-bar" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                        <button id="restart-test-btn" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition-all text-center">
+                            重新测试
+                        </button>
+                        <button id="share-results-btn" class="bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 font-medium py-3 px-8 rounded-lg transition-all text-center">
+                            <i class="fa fa-share-alt mr-2"></i> 分享结果
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-book text-primary text-2xl"></i>
+                        <span class="font-bold text-xl">PAC西游测试</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        结合经典文学与现代心理学，探索你的内心世界。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fa fa-qq"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#intro" class="text-gray-400 hover:text-white transition-colors">测试介绍</a></li>
+                        <li><a href="#characters" class="text-gray-400 hover:text-white transition-colors">西游人物</a></li>
+                        <li><a href="#test" class="text-gray-400 hover:text-white transition-colors">开始测试</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">关于PAC理论</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">注意事项</h4>
+                    <p class="text-gray-400 mb-4">
+                        本测试仅供娱乐和自我探索，不构成专业心理诊断。
+                        测试结果基于PAC理论和《西游记》角色特质的趣味对应。
+                    </p>
+                    <p class="text-gray-400">
+                        希望这个测试能帮助你更好地了解自己的心理特质！
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2023 PAC西游心理测试. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+        });
+
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 测试问题数据 - 与西游记情境相关
+        const questions = [
+            {
+                id: 1,
+                text: "当你和团队面临一个困难的任务时，你通常会？",
+                options: [
+                    { text: "坚持既定目标，鼓励大家不要放弃", type: "P" },
+                    { text: "分析问题，寻找解决办法", type: "A" },
+                    { text: "感到沮丧，想知道为什么会遇到这种事", type: "C" },
+                    { text: "希望有人能带头解决，自己愿意配合", type: "C" }
+                ]
+            },
+            {
+                id: 2,
+                text: "如果有人质疑你的决定，你会如何回应？",
+                options: [
+                    { text: "解释自己的理由，坚持自己的决定", type: "P" },
+                    { text: "听取对方意见，重新评估决定", type: "A" },
+                    { text: "感到生气或受伤，认为不被尊重", type: "C" },
+                    { text: "不确定该怎么办，可能会改变主意", type: "C" }
+                ]
+            },
+            {
+                id: 3,
+                text: "当你完成了一项艰难的任务，你会？",
+                options: [
+                    { text: "感谢团队的努力，强调集体的功劳", type: "P" },
+                    { text: "总结经验教训，为下一次做准备", type: "A" },
+                    { text: "感到非常开心，想要庆祝一下", type: "C" },
+                    { text: "松一口气，希望能休息一下", type: "C" }
+                ]
+            },
+            {
+                id: 4,
+                text: "如果团队中有人偷懒，你会怎么做？",
+                options: [
+                    { text: "指出问题，要求他们承担责任", type: "P" },
+                    { text: "了解原因，找到让大家都能投入的方法", type: "A" },
+                    { text: "感到不公平，可能会抱怨", type: "C" },
+                    { text: "不想引起冲突，自己多做一些", type: "C" }
+                ]
+            },
+            {
+                id: 5,
+                text: "当你需要做一个重要决定时，你更倾向于？",
+                options: [
+                    { text: "根据自己的价值观和原则做决定", type: "P" },
+                    { text: "收集信息，权衡利弊后做决定", type: "A" },
+                    { text: "跟着感觉走，凭直觉做决定", type: "C" },
+                    { text: "询问权威人士的意见再决定", type: "C" }
+                ]
+            },
+            {
+                id: 6,
+                text: "当你被冤枉时，你的第一反应是？",
+                options: [
+                    { text: "坚持自己的清白，要求公正对待", type: "P" },
+                    { text: "冷静解释，寻找证据证明自己", type: "A" },
+                    { text: "感到委屈和愤怒，可能会情绪化", type: "C" },
+                    { text: "不知所措，希望有人能帮助澄清", type: "C" }
+                ]
+            },
+            {
+                id: 7,
+                text: "在团队中，你更愿意扮演什么角色？",
+                options: [
+                    { text: "领导者，为团队指明方向", type: "P" },
+                    { text: "解决问题的人，处理各种挑战", type: "A" },
+                    { text: "活跃气氛的人，让团队更有乐趣", type: "C" },
+                    { text: "支持者，默默完成分配的任务", type: "C" }
+                ]
+            },
+            {
+                id: 8,
+                text: "当计划被打乱时，你会如何应对？",
+                options: [
+                    { text: "坚持原计划，尽量按原定路线前进", type: "P" },
+                    { text: "灵活调整，制定新的可行计划", type: "A" },
+                    { text: "感到烦躁，不太想继续", type: "C" },
+                    { text: "跟随大家的决定，自己没有太多想法", type: "C" }
+                ]
+            },
+            {
+                id: 9,
+                text: "当看到有人需要帮助时，你会？",
+                options: [
+                    { text: "主动提供帮助，指导他们该怎么做", type: "P" },
+                    { text: "评估情况，提供实际有效的帮助", type: "A" },
+                    { text: "感到同情，尽自己所能提供帮助", type: "C" },
+                    { text: "犹豫是否要帮忙，怕自己做不好", type: "C" }
+                ]
+            },
+            {
+                id: 10,
+                text: "面对诱惑时，你通常会？",
+                options: [
+                    { text: "坚守原则，不为所动", type: "P" },
+                    { text: "分析利弊，做出明智选择", type: "A" },
+                    { text: "有时会难以抗拒，跟着感觉走", type: "C" },
+                    { text: "看别人怎么做，跟着大家的选择", type: "C" }
+                ]
+            },
+            {
+                id: 11,
+                text: "当你犯错时，你的反应是？",
+                options: [
+                    { text: "承认错误，承担责任", type: "P" },
+                    { text: "分析原因，避免再犯", type: "A" },
+                    { text: "感到羞愧或沮丧", type: "C" },
+                    { text: "希望得到原谅，害怕被批评", type: "C" }
+                ]
+            },
+            {
+                id: 12,
+                text: "在团队冲突中，你会？",
+                options: [
+                    { text: "调解矛盾，强调团队和谐的重要性", type: "P" },
+                    { text: "找出问题根源，提出解决方案", type: "A" },
+                    { text: "感到不安，希望冲突尽快结束", type: "C" },
+                    { text: "尽量避开，不想卷入纷争", type: "C" }
+                ]
+            },
+            {
+                id: 13,
+                text: "当你有了一个新想法时，你会？",
+                options: [
+                    { text: "说服大家接受这个想法", type: "P" },
+                    { text: "评估可行性，再决定是否提出", type: "A" },
+                    { text: "兴奋地分享，希望得到认可", type: "C" },
+                    { text: "犹豫是否提出，怕被否定", type: "C" }
+                ]
+            },
+            {
+                id: 14,
+                text: "面对权威人物，你通常会？",
+                options: [
+                    { text: "尊重但不盲从，有自己的判断", type: "P" },
+                    { text: "理性看待，根据情况决定是否听从", type: "A" },
+                    { text: "有时会感到紧张或敬畏", type: "C" },
+                    { text: "倾向于服从，不想惹麻烦", type: "C" }
+                ]
+            },
+            {
+                id: 15,
+                text: "当需要学习新技能时，你会？",
+                options: [
+                    { text: "设定目标，坚持学习直到掌握", type: "P" },
+                    { text: "制定计划，系统地学习", type: "A" },
+                    { text: "凭兴趣学习，遇到困难可能会放弃", type: "C" },
+                    { text: "希望有人教，自己不太会主动探索", type: "C" }
+                ]
+            },
+            {
+                id: 16,
+                text: "当你取得成就时，你会？",
+                options: [
+                    { text: "保持谦虚，感谢他人的帮助", type: "P" },
+                    { text: "总结经验，为下一个目标做准备", type: "A" },
+                    { text: "感到自豪和开心，想与人分享", type: "C" },
+                    { text: "觉得是运气好，不敢居功", type: "C" }
+                ]
+            },
+            {
+                id: 17,
+                text: "在陌生环境中，你会？",
+                options: [
+                    { text: "保持警惕，注意安全和方向", type: "P" },
+                    { text: "观察环境，尽快熟悉情况", type: "A" },
+                    { text: "感到好奇或不安，依情绪行事", type: "C" },
+                    { text: "跟随他人，自己不太敢探索", type: "C" }
+                ]
+            },
+            {
+                id: 18,
+                text: "当朋友遇到困难时，你会？",
+                options: [
+                    { text: "给予指导和鼓励，帮助他们振作", type: "P" },
+                    { text: "提供实际帮助，解决具体问题", type: "A" },
+                    { text: "感同身受，陪伴他们度过难关", type: "C" },
+                    { text: "不知道该做什么，但会尽力支持", type: "C" }
+                ]
+            },
+            {
+                id: 19,
+                text: "面对失败，你通常会？",
+                options: [
+                    { text: "不气馁，鼓励自己和团队继续努力", type: "P" },
+                    { text: "分析原因，从中学习", type: "A" },
+                    { text: "感到失望，需要时间恢复", type: "C" },
+                    { text: "可能会放弃，觉得自己做不到", type: "C" }
+                ]
+            },
+            {
+                id: 20,
+                text: "在团队决策中，你更看重？",
+                options: [
+                    { text: "是否符合道德和价值观", type: "P" },
+                    { text: "是否切实可行，能达到目标", type: "A" },
+                    { text: "是否能让大家都开心满意", type: "C" },
+                    { text: "是否得到大多数人的支持", type: "C" }
+                ]
+            }
+        ];
+
+        // 角色数据
+        const characters = [
+            {
+                name: "唐僧",
+                title: "父母状态主导型",
+                description: "你如同唐僧一样，具有强烈的使命感和原则性，总是坚持自己的信念。你关心他人，有强烈的责任感，常常扮演指导者和保护者的角色。虽然有时会显得固执，但你的善良和坚持赢得了他人的尊重。",
+                strengths: [
+                    "强烈的责任感和使命感，总能坚持完成目标",
+                    "关心他人福祉，愿意为团队付出",
+                    "坚守原则和价值观，有明确的道德准则",
+                    "善于引导和激励他人，成为团队的精神支柱"
+                ],
+                growth: [
+                    "学会灵活变通，在坚持原则的同时也能适应变化",
+                    "倾听他人意见，不要过于固执己见",
+                    "适当放松要求，给自己和他人更多空间",
+                    "接纳自己的脆弱面，不必总是扮演坚强的领导者"
+                ],
+                image: "https://picsum.photos/id/1074/600/800",
+                pacScores: { P: 85, A: 60, C: 30 }
+            },
+            {
+                name: "孙悟空",
+                title: "成人状态主导型",
+                description: "你如同孙悟空一般，聪明机智，解决问题的能力强。你理性务实，总能在困境中找到出路，同时也有自己的脾气和个性。你不轻易认输，面对挑战勇往直前，是团队中的核心力量。",
+                strengths: [
+                    "出色的问题解决能力和应变能力",
+                    "理性思考，不被情绪左右",
+                    "勇敢无畏，面对困难不退缩",
+                    "有创新精神，总能想出新办法"
+                ],
+                growth: [
+                    "学会控制脾气，避免冲动行事",
+                    "尊重他人的意见，不要过于独断专行",
+                    "适当放下骄傲，接受他人的帮助",
+                    "培养耐心，理解不是所有问题都能立刻解决"
+                ],
+                image: "https://picsum.photos/id/1025/600/800",
+                pacScores: { P: 50, A: 90, C: 70 }
+            },
+            {
+                name: "猪八戒",
+                title: "儿童状态主导型",
+                description: "你如同猪八戒一样，情感丰富，率真直接。你热爱生活，懂得享受当下，给周围的人带来欢乐。虽然有时会显得懒惰或贪吃，但你的真诚和乐观让人无法真正讨厌你，是团队中的开心果。",
+                strengths: [
+                    "情感丰富，能真切感受到生活的美好",
+                    "乐观开朗，能给团队带来欢乐",
+                    "真诚坦率，不掩饰自己的想法和感受",
+                    "适应性强，能在各种环境中找到乐趣"
+                ],
+                growth: [
+                    "培养责任感，学会承担更多责任",
+                    "增强自律，克服惰性和诱惑",
+                    "学会考虑长远利益，不只看眼前",
+                    "在团队中更加积极主动，贡献更多力量"
+                ],
+                image: "https://pic.616pic.com/ys_bnew_img/00/04/07/UE1o0W3jRQ.jpg",
+                pacScores: { P: 30, A: 40, C: 90 }
+            },
+            {
+                name: "沙和尚",
+                title: "平衡型特质",
+                description: "你如同沙和尚一般，稳重可靠，忠诚踏实。你务实肯干，不张扬但总能默默付出，是团队中不可或缺的稳定力量。你善于协调关系，让团队保持和谐，虽然不显眼但却至关重要。",
+                strengths: [
+                    "稳重可靠，总能信守承诺",
+                    "忠诚负责，是团队的坚实后盾",
+                    "善于协调，能化解矛盾",
+                    "务实肯干，不抱怨不张扬"
+                ],
+                growth: [
+                    "培养主动性，更多表达自己的想法",
+                    "勇于面对挑战，突破舒适区",
+                    "增强自信，相信自己的判断",
+                    "适当展现个性，让自己更加引人注目"
+                ],
+                image: "https://picsum.photos/id/1066/600/800",
+                pacScores: { P: 60, A: 70, C: 50 }
+            }
+        ];
+
+        // 测试状态
+        const testState = {
+            currentQuestion: 0,
+            answers: {},
+            scores: { P: 0, A: 0, C: 0 },
+            matchedCharacter: null
+        };
+
+        // DOM元素
+        const testStart = document.getElementById('test-start');
+        const questionContainer = document.getElementById('question-container');
+        const testComplete = document.getElementById('test-complete');
+        const resultsSection = document.getElementById('results');
+        const questionNumber = document.getElementById('question-number');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const startTestBtn = document.getElementById('start-test-btn');
+        const showResultsBtn = document.getElementById('show-results-btn');
+        const restartTestBtn = document.getElementById('restart-test-btn');
+        const shareResultsBtn = document.getElementById('share-results-btn');
+
+        // 开始测试
+        startTestBtn.addEventListener('click', () => {
+            testStart.classList.add('hidden');
+            questionContainer.classList.remove('hidden');
+            renderQuestion(0);
+            updateProgress();
+        });
+
+        // 渲染问题
+        function renderQuestion(index) {
+            if (index >= questions.length) return;
+            
+            const question = questions[index];
+            questionNumber.textContent = `问题 ${question.id}/${questions.length}`;
+            questionText.textContent = question.text;
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, optIndex) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'relative';
+                
+                const inputId = `q${question.id}opt${optIndex}`;
+                const isSelected = testState.answers[question.id] === optIndex;
+                
+                optionDiv.innerHTML = `
+                    <input type="radio" id="${inputId}" name="q${question.id}" 
+                           class="peer sr-only" value="${optIndex}" ${isSelected ? 'checked' : ''}>
+                    <label for="${inputId}" class="block w-full p-4 bg-white border border-gray-200 rounded-lg cursor-pointer 
+                          hover:bg-gray-50 peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+                        <span class="font-medium">${option.text}</span>
+                    </label>
+                `;
+                
+                optionsContainer.appendChild(optionDiv);
+                
+                // 添加选项点击事件
+                document.getElementById(inputId).addEventListener('change', (e) => {
+                    testState.answers[question.id] = parseInt(e.target.value);
+                });
+            });
+            
+            // 更新按钮状态
+            prevBtn.classList.toggle('hidden', index === 0);
+            nextBtn.textContent = index === questions.length - 1 ? '完成测试' : '下一题';
+            nextBtn.innerHTML = index === questions.length - 1 
+                ? '完成测试 <i class="fa fa-check ml-2"></i>' 
+                : '下一题 <i class="fa fa-arrow-right ml-2"></i>';
+        }
+
+        // 更新进度
+        function updateProgress() {
+            const progress = ((testState.currentQuestion + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${testState.currentQuestion + 1}/${questions.length}`;
+        }
+
+        // 下一题
+        nextBtn.addEventListener('click', () => {
+            // 检查是否选择了答案
+            const currentQuestionId = questions[testState.currentQuestion].id;
+            if (!testState.answers.hasOwnProperty(currentQuestionId)) {
+                alert('请选择一个答案后再继续');
+                return;
+            }
+            
+            if (testState.currentQuestion < questions.length - 1) {
+                testState.currentQuestion++;
+                renderQuestion(testState.currentQuestion);
+                updateProgress();
+                // 滚动到顶部
+                window.scrollTo({ top: questionContainer.offsetTop - 100, behavior: 'smooth' });
+            } else {
+                // 完成测试
+                calculateScores();
+                matchCharacter();
+                questionContainer.classList.add('hidden');
+                testComplete.classList.remove('hidden');
+            }
+        });
+
+        // 上一题
+        prevBtn.addEventListener('click', () => {
+            if (testState.currentQuestion > 0) {
+                testState.currentQuestion--;
+                renderQuestion(testState.currentQuestion);
+                updateProgress();
+                // 滚动到顶部
+                window.scrollTo({ top: questionContainer.offsetTop - 100, behavior: 'smooth' });
+            }
+        });
+
+        // 计算分数
+        function calculateScores() {
+            // 重置分数
+            testState.scores = { P: 0, A: 0, C: 0 };
+            
+            // 计算每个类型的得分
+            questions.forEach(question => {
+                const selectedOptionIndex = testState.answers[question.id];
+                if (selectedOptionIndex !== undefined) {
+                    const type = question.options[selectedOptionIndex].type;
+                    testState.scores[type]++;
+                }
+            });
+            
+            // 转换为百分比
+            const totalQuestions = questions.length;
+            for (const type in testState.scores) {
+                testState.scores[type] = Math.round((testState.scores[type] / totalQuestions) * 100);
+            }
+        }
+
+        // 匹配角色
+        function matchCharacter() {
+            // 计算与每个角色的匹配度
+            const characterMatches = characters.map(character => {
+                // 计算PAC得分的相似度
+                const pDiff = Math.abs(testState.scores.P - character.pacScores.P);
+                const aDiff = Math.abs(testState.scores.A - character.pacScores.A);
+                const cDiff = Math.abs(testState.scores.C - character.pacScores.C);
+                
+                // 总差异越小，匹配度越高
+                const totalDiff = pDiff + aDiff + cDiff;
+                // 转换为0-100的匹配度
+                const matchPercentage = 100 - Math.round((totalDiff / 240) * 100); // 240是最大可能差异(3*80)
+                
+                return {
+                    ...character,
+                    matchPercentage
+                };
+            });
+            
+            // 按匹配度排序，取最高的
+            characterMatches.sort((a, b) => b.matchPercentage - a.matchPercentage);
+            testState.matchedCharacter = characterMatches[0];
+            
+            // 保存其他角色的匹配度
+            testState.otherMatches = characterMatches.slice(1);
+        }
+
+        // 显示结果
+        showResultsBtn.addEventListener('click', () => {
+            testComplete.classList.add('hidden');
+            resultsSection.classList.remove('hidden');
+            renderResults();
+            // 滚动到结果部分
+            window.scrollTo({ top: resultsSection.offsetTop - 100, behavior: 'smooth' });
+        });
+
+        // 渲染结果
+        function renderResults() {
+            const character = testState.matchedCharacter;
+            if (!character) return;
+            
+            // 更新主要角色信息
+            document.getElementById('character-name').textContent = character.name;
+            document.getElementById('character-title').textContent = character.title;
+            document.getElementById('character-analysis').textContent = character.description;
+            document.getElementById('match-percentage').style.width = `${character.matchPercentage}%`;
+            document.getElementById('match-text').textContent = `${character.matchPercentage}% 匹配`;
+            
+            // 更新PAC分数
+            document.getElementById('parent-percent').textContent = `${testState.scores.P}%`;
+            document.getElementById('adult-percent').textContent = `${testState.scores.A}%`;
+            document.getElementById('child-percent').textContent = `${testState.scores.C}%`;
+            document.getElementById('parent-bar').style.width = `${testState.scores.P}%`;
+            document.getElementById('adult-bar').style.width = `${testState.scores.A}%`;
+            document.getElementById('child-bar').style.width = `${testState.scores.C}%`;
+            
+            // 更新角色图片
+            document.querySelector('#main-character img').src = character.image;
+            document.querySelector('#main-character img').alt = `${character.name}形象`;
+            
+            // 更新优势和成长列表
+            const strengthsList = document.getElementById('strengths-list');
+            strengthsList.innerHTML = '';
+            character.strengths.forEach(strength => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start';
+                li.innerHTML = `
+                    <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                    <span>${strength}</span>
+                `;
+                strengthsList.appendChild(li);
+            });
+            
+            const growthList = document.getElementById('growth-list');
+            growthList.innerHTML = '';
+            character.growth.forEach(growth => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start';
+                li.innerHTML = `
+                    <i class="fa fa-arrow-circle-right text-primary mt-1 mr-3"></i>
+                    <span>${growth}</span>
+                `;
+                growthList.appendChild(li);
+            });
+            
+            // 更新其他角色匹配度
+            const otherCharacters = [
+                { id: 'sun-wukong', name: '孙悟空' },
+                { id: 'zhu-bajie', name: '猪八戒' },
+                { id: 'sha-wujing', name: '沙和尚' }
+            ];
+            
+            otherCharacters.forEach((oc, index) => {
+                if (testState.otherMatches[index]) {
+                    const match = testState.otherMatches[index];
+                    document.getElementById(`${oc.id}-match`).textContent = `${match.matchPercentage}%`;
+                    document.getElementById(`${oc.id}-bar`).style.width = `${match.matchPercentage}%`;
+                }
+            });
+        }
+
+        // 重新测试
+        restartTestBtn.addEventListener('click', () => {
+            // 重置测试状态
+            testState.currentQuestion = 0;
+            testState.answers = {};
+            testState.scores = { P: 0, A: 0, C: 0 };
+            testState.matchedCharacter = null;
+            testState.otherMatches = [];
+            
+            // 更新UI
+            resultsSection.classList.add('hidden');
+            testStart.classList.remove('hidden');
+            progressBar.style.width = '0%';
+            progressText.textContent = '0/20';
+            
+            // 滚动到测试开始部分
+            window.scrollTo({ top: testStart.offsetTop - 100, behavior: 'smooth' });
+        });
+
+        // 分享结果
+        shareResultsBtn.addEventListener('click', () => {
+            if (testState.matchedCharacter) {
+                alert(`我在PAC西游心理测试中匹配到了${testState.matchedCharacter.name}，匹配度${testState.matchedCharacter.matchPercentage}%！快来试试你像哪个西游人物吧！`);
+            } else {
+                alert('请先完成测试获得结果后再分享！');
+            }
+        });
+    </script>
+
+
+
+</body></html>
